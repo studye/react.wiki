@@ -41,7 +41,7 @@
   
   다음으로 webpack.config.js 파일을 만들어 준다.
   
-<script src="https://gist.github.com/denzelsN/ddaa4b59b616987e7030.js"></script>
+https://gist.github.com/denzelsN/ddaa4b59b616987e7030.js
 
 ```javascript
 var path = require('path');
@@ -69,14 +69,14 @@ module.exports = {
 };
 ```
   
-  앞서 webpack을 global로 설치했다면 `$webpack` command를 실행하여 바로 빌드할 수 있다.  
-  local로 설치했다면 ( ./node_modules/.bin/webpack )
-  package.json에 다음과 같은 설정을 추가한다.
+앞서 webpack을 global로 설치했다면 `$webpack` command를 실행하여 바로 빌드할 수 있다.  
+local로 설치했다면 ( ./node_modules/.bin/webpack )
+package.json에 다음과 같은 설정을 추가한다.
   
-  > ...
-  `scripts: {
-    "build": "webpack"
-    }`,
-    ...
+> ...
+`scripts: {
+  "build": "webpack"
+}`,
+...
     
 이제 `npm run build` command로 webpack을 실행 시킬 수 있다.    
