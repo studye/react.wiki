@@ -61,7 +61,7 @@ https://github.com/reactjs/react-router-tutorial
 # 본론
 본격적으로 React Life Cycle에 대해 살펴보자.
 
-예제 프로젝트 https://github.com/sculove/react-prototype
+예제 프로젝트 https://github.com/studye/react/tree/master/day01
 ```javascript
 var Main = React.createClass({
 	propTypes: {
