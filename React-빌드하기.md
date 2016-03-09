@@ -41,7 +41,8 @@
   
   다음으로 webpack.config.js 파일을 만들어 준다.
   
-https://gist.github.com/denzelsN/ddaa4b59b616987e7030
+<script src="https://gist.github.com/denzelsN/ddaa4b59b616987e7030.js"></script>
+
 
 ```javascript
 var path = require('path');
