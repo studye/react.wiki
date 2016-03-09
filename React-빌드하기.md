@@ -43,7 +43,6 @@
   
 <script src="https://gist.github.com/denzelsN/ddaa4b59b616987e7030.js"></script>
 
-
 ```javascript
 var path = require('path');
 
