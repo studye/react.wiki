@@ -1,9 +1,11 @@
 ## Prop Validation
 ### Default Prop Values
- - [React-Life-Cycle](https://github.com/studye/react/wiki/React-Life-Cycle) 참조
+ - [React-Life-Cycle의 ES6 사용시 주의사항](https://github.com/studye/react/wiki/React-Life-Cycle#es6-%EC%82%AC%EC%9A%A9%EC%8B%9C-%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD) 참조
 
-### Built-in propType Validators
- - [React-Life-Cycle](https://github.com/studye/react/wiki/React-Life-Cycle) 참조
+### Built-in propType Validators `@todo`
+#### primitives
+#### combilned
+#### specail
 
 ### Custom PropType validator `@todo`
 
