@@ -211,7 +211,7 @@ https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#stateless-func
 
 ### 단계4. componentDidMount
 컴포넌트가 mounting 되고, 최고 랜더링이 호출 된 이후, 딱 1번 발생한다.
-이 단계에서는 `DOM변경을 하거나, 로직(ajax call,...)을 처리하기에 적합`하다.
+이 단계에서는 `DOM변경을 하거나, 로직(ajax call,...)을 처리하기에 적합(데이터를 fetch하기에 적합)`하다.
 
 ### 단계5. componentWillUnmount
 컴포넌트가 DOM에서 unmounting될때 딱 1번 발생한다.
@@ -225,6 +225,7 @@ https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#stateless-func
 컴포넌트의 `props가 변경되었을때 발생`한다.
 부모 컴포넌트가 자식 컴포넌트에게 props를 전달하기 위한 목적임.
 초기 mounting 할때에는 발생하지 않음.
+`내부에서 this.setState가 호출되어, shouldComponentUpdate의 호출을 유도함`
 
 #### 단계2. shouldComponentUpdate
 사용자에게 랜더링이 필요한지 안한지를 물어보는 life cycle이다.
@@ -232,7 +233,14 @@ https://facebook.github.io/react/blog/2015/10/07/react-v0.14.html#stateless-func
 `사용자는 화면을 다시 rendering 하지 않고자 한다면 이 함수의 반환값을 false로 동적 제어할수 있다.`
 
 ### 단계3. componentWillUpdate / render / componentDidUpdate
-componentWillUpdate는 render 전에 발생한다. render 발생 후에는 componentDidUpdate가 발생한다.
+#### componentWillUpdate
+componentWillUpdate는 render 전에 발생한다. 
+componentWillUpdate 시점에는 새로운 prop와 state가 갱신된 상태이기 때문에 변경된 값을 기준으로 판단이 가능한 시점이다.
+이 단계에서는 `this.setState를 호출해서는 안된다.`
+
+#### componentDidUpdate
+render 발생 후에는 componentDidUpdate가 발생한다.
+
 
 # 참조 문서
 https://medium.com/@fay_jai/dissecting-reactjs-lifecycle-methods-be4fdea11c6d#.ih3to6pvm  
