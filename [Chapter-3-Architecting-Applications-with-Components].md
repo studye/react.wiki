@@ -1,6 +1,10 @@
 ## Prop Validation
 ### Default Prop Values
+ - [React-Life-Cycle](https://github.com/studye/react/wiki/React-Life-Cycle) 참조
+
 ### Built-in propType Validators
+ - [React-Life-Cycle](https://github.com/studye/react/wiki/React-Life-Cycle) 참조
+
 ### Custom PropType validator `@todo`
 
 ## Component position strategies and best practice
@@ -17,7 +21,7 @@
  - 하위 컴포넌트에서 handler를 onchange와 같은 이벤트 핸들러로 활용. (`하위에서 상위로`)
 
 ## Component Life Cycle
-
+ - [React-Life-Cycle](https://github.com/studye/react/wiki/React-Life-Cycle) 참조
 
 ## A Brief Talk About Immutability
 ### Immutability in Plain JavaScript
