@@ -5,11 +5,14 @@ React는 Facebook에서 만든 오픈소스 프로젝트이며 view를 구성하
 
 ### JavaScript ES6
 react와 함께 쓰면 좋은 ES6 문법 몇 가지 (ToDo, 예제)
-* arrow functions
-* classes
-* spread operator 
+* [arrow functions, spread operator](https://medium.com/@sculove/es6-playing-with-syntax-653d5f06daf#.te616qwuo)
+* [classes](https://medium.com/@kennyd98/test-84871b82f990)
 * template literal
-* map, reduce, assign
+```
+var str = 'world';
+console.log(`Hello ${str}!!!`);
+```
+* [map, reduce, assign](http://cryto.net/~joepie91/blog/2015/05/04/functional-programming-in-javascript-map-filter-reduce/)
 
 ### React App 빌드하기
 * JSX: 
