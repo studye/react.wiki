@@ -165,7 +165,7 @@ render(<GroceryList />, document.getElementById('root'));
 
 ### State 에 대해서 알아보자.
 * 위에서 본 component는 모두 immutable = static component
-* `this.state`에 mutable한 데이터를 지정할 수 있으면, `this.setState()`를 사용해 업데이트 함
+* `this.state`에 mutable한 데이터를 지정할 수 있으며, `this.setState()`를 사용해 업데이트 함
 * state가 업데이트 되면 render() 함수가 호출 됨 (virtual DOM 사용해서 빠르다 bla bla bla)
 
 예를 들어 아래와 같이 생성자에 `showDetail`이란 state가 초기화 되고
