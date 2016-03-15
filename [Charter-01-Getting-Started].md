@@ -145,3 +145,61 @@ render(<GroceryList />, document.getElementById('root'));
   * component는 가능한 작고, 단위 기능을 포함하도록 정의할 것
   * project wireframe과 layout을 분석해 보면 component hierarchy에 대해서 힌트를 얻을 수 있음
   * 한 개 data model 당 하나의 component 만들 것
+![](https://cloud.githubusercontent.com/assets/877691/13779162/fdc97364-eafc-11e5-8ebd-b778c6165294.png)
+
+### Props 의 중요성
+* component 조합의 핵심
+* parent -> child component로 데이터를 전달하기 위함
+* parent가 소유하고 전달하는 props는 child component 안에서 를 바꿀 수 없음
+
+### 소스보기 
+* https://github.com/studye/react/blob/master/day02/app/App.js
+* https://github.com/studye/react/blob/master/day02/app/KanbanBoard.js
+* https://github.com/studye/react/blob/master/day02/app/List.js
+* https://github.com/studye/react/blob/master/day02/app/Card.js
+* https://github.com/studye/react/blob/master/day02/app/CheckList.js
+* https://github.com/studye/react/blob/master/day02/public/styles.css
+
+### State 에 대해서 알아보자.
+* 위에서 본 component는 모두 immutable = static component
+* `this.state`에 mutable한 데이터를 지정할 수 있으면, `this.setState()`를 사용해 업데이트 함
+* state가 업데이트 되면 render() 함수가 호출 됨 (virtual DOM 사용해서 빠르다 bla bla bla)
+
+예를 들어 아래와 같이 생성자에 `showDetail`이란 state가 초기화 되고
+```
+// Togglable Cards
+class Card extends Component {
+  constructor() {
+    super(...arguments);
+    this.state = {
+      showDetails: false
+    }
+  };
+  
+  render() {
+     return ( ... );
+  }
+}
+```
+아래와 같이 `render()`함수에 해당 state를 보고 화면에 그릴지를 판단한다. onClick 이벤트 핸들링도 잘 보자. 
+```
+  render() {
+    let cardDetails;
+    if (this.state.showDetails) {
+      cardDetails = (
+        <div className="card__details">
+          {this.props.description}
+          <CheckList cardId={this.props.id} tasks={this.props.tasks} />
+        </div>
+      );
+    };
+    return (
+      <div className="card">
+        <div className="card__title" onClick={
+          ()=>this.setState({showDetails: !this.state.showDetails})
+        }>{this.props.title}</div>
+        {cardDetails}
+      </div>
+    );
+  }
+```
