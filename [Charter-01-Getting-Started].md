@@ -18,8 +18,8 @@ react와 함께 쓰면 좋은 ES6 문법 몇 가지 (ToDo, 예제)
   * JavaScript로의 transpilation 단계가 필요함
 
 * React 개발 환경
-  * source folder: React componet js의 모음
-  * index.html: React component와 바인딩 되는 인입점
+  * source folder: React component js의 모음
+  * index.html: React 실행의 인입점, component와 바인딩 되는 DOM 정의
   * package.json: npm manifest file
   * module packager or build tool: webpack 등
 
@@ -34,7 +34,6 @@ react와 함께 쓰면 좋은 ES6 문법 몇 가지 (ToDo, 예제)
 ```
 import React from 'react';
 import ReactDOM from 'react-dom';
-
 class Hello extends React.Component {
     render() {
         return (
@@ -49,7 +48,6 @@ ReactDOM.render(<Hello />, documnet.getElementById('root'));
 ### 타이핑 좀 줄이기
 ```
 import React, { Component } from 'react';
-import ReactDOM from 'react-dom';
 
 class Hello extends Component {
     render() {
@@ -58,11 +56,10 @@ class Hello extends Component {
         )
     }
 }
-
-ReactDOM.render(<Hello />, documnet.getElementById('root'));    
 ```
 
 ### Dynamic Values
+JSX에서는 중괄호{value}를 사용하여 HTML안에 값을 넘길 수 있다.
 ```
 import React, { Component } from 'react';
 import ReactDOM from 'react-dom';
@@ -79,5 +76,72 @@ class Hello extends Component {
 ReactDOM.render(<Hello />, documnet.getElementById('root'));    
 ```
 
-### 컴포넌트 조합
-...
+### 컴포넌트 조합해보기
+```
+import React, { Component } from 'react';
+import { render } from 'react-dom';
+
+// Parent Component
+class GroceryList extends Component {
+  render() {
+    return (
+      <ul>
+        <ListItem quantity="1" name="Bread" />
+        <ListItem quantity="6" name="Eggs" />
+        <ListItem quantity="2" name="Milk" />
+      </ul>
+    );
+  }
+}
+
+// Child Component
+class ListItem extends Component {
+  render() {
+    return (
+      <li>
+        {this.props.quantity}× {this.props.name}
+      </li>
+    );
+  }
+}
+
+render(<GroceryList />, document.getElementById('root'));
+```
+
+`this.props.name`을 사용하는 대신, `this.props.children`을 사용하여 태그 사이의 값을 가져올 수 도 있다.
+
+```
+// Parent Component
+class GroceryList extends Component {
+  render() {
+    return (
+      <ul>
+        <ListItem quantity="1">Bread</ListItem>
+        <ListItem quantity="6">Eggs</ListItem>
+        <ListItem quantity="2">Milk</ListItem>
+      </ul>
+    );
+  }
+}
+
+// Child Component
+class ListItem extends Component {
+  render() {
+    return (
+      <li>
+        {this.props.quantity}× {this.props.children}
+      </li>
+    );
+  }
+}
+
+render(<GroceryList />, document.getElementById('root'));
+```
+
+### Kanban Board App (trello.com 같은 거) 만들어보기
+![](https://cloud.githubusercontent.com/assets/33676/10969936/76e8f39e-83b2-11e5-8a36-0c5632850711.png)
+
+* Component Hierarchy 정의하기
+  * component는 가능한 작고, 단위 기능을 포함하도록 정의할 것
+  * project wireframe과 layout을 분석해 보면 component hierarchy에 대해서 힌트를 얻을 수 있음
+  * 한 개 data model 당 하나의 component 만들 것
