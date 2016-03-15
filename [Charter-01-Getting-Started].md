@@ -181,7 +181,7 @@ class Card extends Component {
   }
 }
 ```
-아래와 같이 `render()`함수에 해당 state를 보고 화면에 그릴지를 판단한다. onClick 이벤트 핸들링도 잘 보자. 
+아래와 같이 `render()`함수에 해당 state를 보고 화면에 그릴지를 판단한다. onClick 이벤트 핸들링도 어떻게 하는지 잘 보자. 
 ```
   render() {
     let cardDetails;
