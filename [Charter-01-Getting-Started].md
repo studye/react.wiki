@@ -156,6 +156,7 @@ render(<GroceryList />, document.getElementById('root'));
 * parent가 소유하고 전달하는 props는 child component 안에서 를 바꿀 수 없음
 
 ### 소스보기 
+* https://github.com/studye/react/blob/master/day02/public/index.html
 * https://github.com/studye/react/blob/master/day02/app/App.js
 * https://github.com/studye/react/blob/master/day02/app/KanbanBoard.js
 * https://github.com/studye/react/blob/master/day02/app/List.js
