@@ -111,3 +111,8 @@ this.setState({
 
 ### React Immutabliilty Helper
 http://facebook.github.io/react/docs/update.html#available-commands
+
+### immutable.js 참고자료
+- [Immutable Data and React (1/3)](http://ohgyun.com/585)
+- [Immutable Data and React (2/3)](http://ohgyun.com/586)
+- [Immutable Data and React (3/3)](http://ohgyun.com/587)
