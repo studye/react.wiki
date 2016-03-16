@@ -12,7 +12,7 @@ react와 함께 쓰면 좋은 ES6 문법 몇 가지 (ToDo, 예제)
 var str = 'world';
 console.log(`Hello ${str}!!!`);
 ```
-* [map, reduce, assign](http://cryto.net/~joepie91/blog/2015/05/04/functional-programming-in-javascript-map-filter-reduce/)
+* [map, reduce, filter](http://cryto.net/~joepie91/blog/2015/05/04/functional-programming-in-javascript-map-filter-reduce/)
 
 ### React App 빌드하기
 * JSX: 
