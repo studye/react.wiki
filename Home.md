@@ -12,7 +12,7 @@
 * [Charter 03 Architecting Applications with Components](https://github.com/studye/react/wiki/%5BChapter-3-Architecting-Applications-with-Components%5D) 손찬욱
 
 #### day03 
-* [Charter 04 Sophisticated Interactions] 윤종문
+* [Charter 04 Sophisticated Interactions](https://github.com/studye/react/wiki/Charter-04-Sophisticated-Interactions) 윤종문
 * [Charter 05 Routing](https://github.com/sangwook-kim/pro-react-study/blob/master/routing/readme.md) 김상욱
 
 #### day04 
