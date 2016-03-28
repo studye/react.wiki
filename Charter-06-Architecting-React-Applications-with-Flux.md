@@ -210,8 +210,15 @@ render(<App />, document.getElementById('root'));
 - Single Value 대신 key / value Store 를 지원.
 
 ## Container
-- 
+- Store 의 변경에 따라 App 의 state 를 자동으로 업데이트 해주는 Continer
+- APP pure 한 Container 역할
+-- create {pure : true} 옵션.
+-- UI Rendering은 하지 않음.
 - 어떤 Props 에도 접근이 불가.
+- Store의 Event Listening 자동 처리.
+- WillMount / Unmount시의 동작 내장.
+
+
 
 
 
