@@ -219,8 +219,45 @@ render(<App />, document.getElementById('root'));
 - WillMount / Unmount시의 동작 내장.
 
 
+# Asynchronous Data Fetching
+
+- React에서는 Ajax 처리와 같은 비동기 처리를 Dispatcher 에 waitFor 함수를 사용해서 실행 순서를 보장한다.
+```javascript
+var flightDispatcher = new Dispatcher();
+
+// Keeps track of which country is selected
+var CountryStore = {country: null};
+
+// Keeps track of which city is selected
+var CityStore = {city: null};
+
+// Keeps track of the base flight price of the selected city
+var FlightPriceStore = {price: null};
 
 
+CityStore.dispatchToken = flightDispatcher.register(function(payload) {
+  if (payload.actionType === 'country-update') {
+    // `CountryStore.country` may not be updated.
+    flightDispatcher.waitFor([CountryStore.dispatchToken]);
+    // `CountryStore.country` is now guaranteed to be updated.
+
+    // Select the default city for the new country
+    CityStore.city = getDefaultCityForCountry(CountryStore.country);
+  }
+});
+
+FlightPriceStore.dispatchToken =
+  flightDispatcher.register(function(payload) {
+    switch (payload.actionType) {
+      case 'country-update':
+      case 'city-update':
+        flightDispatcher.waitFor([CityStore.dispatchToken]); // CityStore 에서 처리후에 다음 단계 실행.
+        FlightPriceStore.price =
+          getFlightPriceStore(CountryStore.country, CityStore.city);
+        break;
+  }
+});
+``` 
 
 
 
