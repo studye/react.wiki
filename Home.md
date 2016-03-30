@@ -24,7 +24,5 @@
 
 #### day06 
 * [Charter 09 Testing React Components] 송효종
-* [Addon] 이현철
+* [Addon] 손찬욱
  
-#### day07
-- .
