@@ -1,0 +1,1 @@
+&copy; Wednesday Study Group.
