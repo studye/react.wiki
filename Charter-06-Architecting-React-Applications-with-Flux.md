@@ -234,6 +234,11 @@ var CityStore = {city: null};
 // Keeps track of the base flight price of the selected city
 var FlightPriceStore = {price: null};
 
+CountryStore.dispatchToken = flightDispatcher.register(function(payload) {
+  if (payload.actionType === 'country-update') {
+    CountryStore.country = payload.selectedCountry;
+  }
+});
 
 CityStore.dispatchToken = flightDispatcher.register(function(payload) {
   if (payload.actionType === 'country-update') {
