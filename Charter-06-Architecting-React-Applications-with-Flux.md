@@ -219,7 +219,7 @@ render(<App />, document.getElementById('root'));
 - WillMount / Unmount시의 동작 내장.
 
 
-# Asynchronous Data Fetching
+# Asynchronous Flux
 
 - React에서는 Ajax 처리와 같은 비동기 처리를 Dispatcher 에 waitFor 함수를 사용해서 실행 순서를 보장한다.
 ```javascript
