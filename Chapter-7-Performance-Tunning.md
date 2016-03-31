@@ -65,8 +65,11 @@ var shouldUpdate = this._pendingForceUpdate || !inst.shouldComponentUpdate || in
 
 ## React의 성능을 결정 짓는 요소.
  - Virtual DOM의 비교 비용 `어떻게 하면 빠르게 비교할수 있나?` ==> `immutable.js`
-   https://facebook.github.io/react/docs/reconciliation.html
+   - https://facebook.github.io/react/docs/reconciliation.html
+   - https://youtu.be/iAJCdfgYQtw (25:00 ~ 31:20)
  - Virtual DOM을 비교할 필요가 없는 것은 하지 말자 ==> `SCU(shouldComponentUpdate)`
+
+
 
 
 ## React Perf
@@ -96,7 +99,6 @@ Mori는 무엇인가?
 http://jsperf.com/plain-js-vs-immutable-vs-mori/2
 http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
 https://auth0.com/blog/2016/03/23/intro-to-immutable-js/
-
 
 
 
