@@ -1,10 +1,9 @@
-## Perfromance Tuning
-### Reconciliation Process
+## Reconciliation Process
 - React 컴포넌트의 state를 변경할때마다, rendering을 다시한다.
 - React는 state를 반영한 UI의 Virtual DOM을 새로 만들고, 이를 이전 Virtual DOM과 비교한다.
 
 
-#### 1.Batching
+### 1.Batching
 - setState를 호출할때 바로 반영하지 않는다.
 ```js
 /* 
@@ -47,7 +46,7 @@ function enqueueUpdate(component) {
 - 이벤트 루프 하나당 딱 한번 DOM이 반영된다.
 
 
-#### 2.Sub-Tree Rendering
+### 2.Sub-Tree Rendering
 ![](https://facebook.github.io/react/img/docs/should-component-update.png)  
 > 녹색 : true, 빨강색 : false  
   https://facebook.github.io/react/docs/advanced-performance.html#shouldcomponentupdate-in-action  
@@ -64,25 +63,25 @@ var shouldUpdate = this._pendingForceUpdate || !inst.shouldComponentUpdate || in
 
 > SCU를 사용하는 것은 코드를 복잡하게 하고 디버깅이 어렵다. 때문에 정말 필요한 상황 (critical-path)에서 사용한다. 좋은 접근법은 성능 개선을 해야하는 부분을 프로파일해 보는 방법이다. 
 
-### React의 성능을 결정 짓는 요소.
+## React의 성능을 결정 짓는 요소.
  - Virtual DOM의 비교 비용 `어떻게 하면 빠르게 비교할수 있나?` ==> `immutable.js`
    https://facebook.github.io/react/docs/reconciliation.html
  - Virtual DOM을 비교할 필요가 없는 것은 하지 말자 ==> `SCU(shouldComponentUpdate)`
 
 
-### React Perf
+## React Perf
 - React 성능 프로파일이 가능한 add-on https://facebook.github.io/react/docs/perf.html
 
-### 성능과 관련된 add-on
+## 성능과 관련된 add-on
 https://facebook.github.io/react/docs/shallow-compare.html
 https://facebook.github.io/react/docs/pure-render-mixin.html
 https://facebook.github.io/react/docs/update.html
 
 
 
-### 작업중....
+## 작업중....
 
-### immutable에 넘겨줄 이야기들.
+## immutable에 넘겨줄 이야기들.
 Structural Sharing
 오래된 객체들을 최대한 재활용.
 - DAG(Directed Acyclic Graph) 구조로 구현.
