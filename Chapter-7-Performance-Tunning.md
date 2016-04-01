@@ -74,33 +74,43 @@ var shouldUpdate = this._pendingForceUpdate || !inst.shouldComponentUpdate || in
 
 
 ## React Perf
-- React 성능 프로파일이 가능한 add-on https://facebook.github.io/react/docs/perf.html
+React 성능 프로파일이 가능한 add-on https://facebook.github.io/react/docs/perf.html
+### 설치
+```sh
+npm install react-addons-perf --save-dev
+```
+### Method
+- Perf.start() / stop() : 측정 범위 지정
+- Perf.printInclusive() : 총 경과시간과 생성된 VirtualDOM instance 수 확인에 적합
+- Perf.printExclusive() : 총 경과시간과 세부적인 정보 출력
+  - exclussive : 컴포넌트 마운트에 관련된 시간은 포함되지 않는 시간
+- Perf.printWasted() : UI랜더링이 아닌, VirtualDOM을 불필요하게 생성하여 비교한 시간
+ `즉, SCU로 제어하면 개선할수 있는 시간`
+- Perf.printDOM() : DOM 변경에 관한 정보. 
+- Perf.getLastMeasurements() : 상세 정보가 배열로 반환
 
-## 성능과 관련된 add-on
-https://facebook.github.io/react/docs/shallow-compare.html
+## 성능과 관련된 React add-on (작업중...)
+### pure-render-mixin
 https://facebook.github.io/react/docs/pure-render-mixin.html
+
+### shallow-compare
+https://facebook.github.io/react/docs/shallow-compare.html
+
+### update
 https://facebook.github.io/react/docs/update.html
 
 
 
-## 작업중....
-
-## immutable에 넘겨줄 이야기들.
-Structural Sharing
-오래된 객체들을 최대한 재활용.
-- DAG(Directed Acyclic Graph) 구조로 구현.
-Acyclic은 단방향 참조. 자식노드는 부모를 참조하지 않는다.
-All updates return new values, but internally structures are shared to drastically reduce memory usage 
-오래된 객체와 새로운 객체를 동시에 유지.
-Trie를 사용하면 리스트를 key와 value로 처리할 수 있다.
-IndexTrie는 리스트와 동일하게 처리할 수 있다. 하지만 더 빠르다.
-HashTrie는 맵과 동일하게 처리할 수 있다. 하지만 더 빠르다.
-Mori는 무엇인가?
-
-http://jsperf.com/plain-js-vs-immutable-vs-mori/2
+## immutable.js 에 넘겨줄 이야기들.
 http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
 https://auth0.com/blog/2016/03/23/intro-to-immutable-js/
 
+- Structural Sharing. 오래된 객체들을 최대한 재활용.
+- DAG(Directed Acyclic Graph) 구조로 구현. Acyclic은 단방향 참조. 자식노드는 부모를 참조하지 않는다.
+> All updates return new values, but internally structures are shared to drastically reduce memory usage 
+- 오래된 객체와 새로운 객체를 동시에 유지.
+- Mori는 무엇인가?
+http://jsperf.com/plain-js-vs-immutable-vs-mori/2
 
 
 
