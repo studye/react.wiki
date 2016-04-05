@@ -20,7 +20,7 @@
 
 #### day05 
 * [Charter 07 Performance Tuning] 손찬욱
-* [Charter 08 Isomorphic React Applications] 김병관
+* [Charter 08 Isomorphic React Applications](https://github.com/studye/react/wiki/Chapter-08-Isomorphic-React-Applications)  김병관
 
 #### day06 
 * [Charter 09 Testing React Components] 송효종
