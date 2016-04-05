@@ -65,9 +65,14 @@ var shouldUpdate = this._pendingForceUpdate || !inst.shouldComponentUpdate || in
 
 ## React의 성능을 결정 짓는 요소.
  - Virtual DOM의 비교 비용 `어떻게 하면 빠르게 비교할수 있나?` ==> `immutable.js`
-   - https://facebook.github.io/react/docs/reconciliation.html
-   - http://calendar.perfplanet.com/2013/diff/
-   - https://youtu.be/iAJCdfgYQtw (25:00 ~ 31:20)
+   - 원리
+      - 컴포넌트 다른 타입이 다르면... 
+      - 동일 레벨별로 비교하여 다르면... `노드의 이동은 좌우로 변한다` 라는 전제.
+      - 리스트인 경우, key 프로퍼티로 구분.
+   - 참고 
+      - https://facebook.github.io/react/docs/reconciliation.html
+      - http://calendar.perfplanet.com/2013/diff/
+      - https://youtu.be/iAJCdfgYQtw (25:00 ~ 31:20)
  - Virtual DOM을 비교할 필요가 없는 것은 하지 말자 ==> `SCU(shouldComponentUpdate)`
 
 
@@ -92,6 +97,7 @@ npm install react-addons-perf --save-dev
 ## 성능과 관련된 React add-on (작업중...)
 ### pure-render-mixin
 https://facebook.github.io/react/docs/pure-render-mixin.html
+render만 있는 컴포넌트인 경우에 성능향상에 도움이 됨.
 
 ### shallow-compare
 https://facebook.github.io/react/docs/shallow-compare.html
