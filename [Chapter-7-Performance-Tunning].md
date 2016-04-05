@@ -94,30 +94,45 @@ npm install react-addons-perf --save-dev
 - Perf.printDOM() : DOM 변경에 관한 정보. 
 - Perf.getLastMeasurements() : 상세 정보가 배열로 반환
 
-## 성능과 관련된 React add-on (작업중...)
+## 성능과 관련된 React add-on
+### shallow-compare
+https://facebook.github.io/react/docs/shallow-compare.html  
+- props와 state를 비교하는 add-on
+- props나 state값이 다른경우, true를 반환.
+```js
+function shallowCompare(instance, nextProps, nextState) {
+  return (
+    !shallowEqual(instance.props, nextProps) ||
+    !shallowEqual(instance.state, nextState)
+  );
+}
+```
+
 ### pure-render-mixin
 https://facebook.github.io/react/docs/pure-render-mixin.html
-render만 있는 컴포넌트인 경우에 성능향상에 도움이 됨.
+- shallow-compare를 사용하여 SCU가 구현된 add-on
+```js
+var ReactComponentWithPureRenderMixin = {
+  shouldComponentUpdate: function(nextProps, nextState) {
+    return shallowCompare(this, nextProps, nextState);
+  },
+};
+```
+- render만 있는 컴포넌트에 사용하면, 성능향상에 도움이 됨.
 
-### shallow-compare
-https://facebook.github.io/react/docs/shallow-compare.html
-
-### update
-https://facebook.github.io/react/docs/update.html
-
+> shallow equal : 키에 해당하는 value의 값을 비교
+> - 1depth의 비교(키와 value비교)가 아닌, 2 depth이상의 비교인 경우, React Immutability Helper (https://facebook.github.io/react/docs/update.html) 나 immutable.js를 사용해야 한다.
 
 
 ## immutable.js 에 넘겨줄 이야기들.
-http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
+http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript  
 https://auth0.com/blog/2016/03/23/intro-to-immutable-js/
-
 - Structural Sharing. 오래된 객체들을 최대한 재활용.
 - DAG(Directed Acyclic Graph) 구조로 구현. Acyclic은 단방향 참조. 자식노드는 부모를 참조하지 않는다.
 > All updates return new values, but internally structures are shared to drastically reduce memory usage 
 - 오래된 객체와 새로운 객체를 동시에 유지.
 - Mori는 무엇인가?
 http://jsperf.com/plain-js-vs-immutable-vs-mori/2
-
 
 
 
