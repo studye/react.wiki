@@ -20,7 +20,7 @@
 // 추가 설치  
 `npm install --save-dev babel-core babel-preset-es2015`  
 
-// package.json의 [\<rootDir\>](https://facebook.github.io/jest/docs/api.html#config-rootdir-string)
+// package.json의 [scriptPrepocessor](http://facebook.github.io/jest/docs/api.html#config-scriptpreprocessor-string)
 
 // .bablerc 파일 추가 셋팅
 ```` javascript
