@@ -64,12 +64,21 @@ describe('sum', function() {
       "<rootDir>/node_modules/fbjs"  
     ]
 
-* scryRenderedDOMComponentsWithClass
-* findRenderedDOMComponentWithClass
-* scryRenderedCOMComponentsWithTag
-* findRenderedDOMComponentWithTag
-* scryRenderedComponentsWithTag
-* findRenderedComponentWithTag
+* [scryRenderedDOMComponentsWithClass](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithclass)
+  * className을 가진 모든 component를 반환 
+* [findRenderedDOMComponentWithClass](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithclass)
+  * 하나만 반환
+  * 결과가 여러개면 exception 던짐
+* [scryRenderedDOMComponentsWithTag](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithtag)
+  * tagName을 가진 모든 component를 반환 
+* [findRenderedDOMComponentWithTag](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithtag)
+  * 하나만 반환
+  * 결과가 여러개면 exception 던짐
+* [scryRenderedComponentsWithType](https://facebook.github.io/react/docs/test-utils.html#scryrenderedcomponentswithtype)
+  * componentClass와 같은 모든 component를 반환   
+* [findRenderedComponentWithType](https://facebook.github.io/react/docs/test-utils.html#findrenderedcomponentwithtype)
+  * 하나만 반환
+  * 결과가 여러개면 exception 던짐
 
 ## Simulating Events
 
