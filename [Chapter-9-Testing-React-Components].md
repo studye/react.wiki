@@ -1,8 +1,28 @@
-### 첫번째 예제 실행 방법
+# [Chapter 9]에서는 Jest와 TestUtils 두 가지를 소개함.
+* [Jest](https://facebook.github.io/jest/)
+  * React에 적합한 testing framework
+  * 가짜 DOM 에서 테스트가 돌아감.
+  * JSX를 잘 지원함(?)
+* TestUtils
+  * React 컴포넌트를 테스트하기 쉽도록 다양한 메서드를 지원
+  
+
+## Jest 로 테스트를 실행하려면...
+* `package.json` 의 설정
+* `__tests__` 폴더 
+  * 테스트 파일들이 여기에 들어감.
+
+### 첫번째 예제 실행 방법 ( jest를 이렇게 쓴다 정도의 예제 )
+* 책의 소스는 실행되지 않는다.
+
+> // 기본 설치  
+`npm install --save-dev babel-jest jest-cli`  
 // 추가 설치  
 `npm install --save-dev babel-core babel-preset-es2015`  
 
-// .bablerc 파일 생성
+// package.json의 [\<rootDir\>](https://facebook.github.io/jest/docs/api.html#config-rootdir-string)
+
+// .bablerc 파일 추가 셋팅
 ```` javascript
 {
     "presets": ["es2015"]
@@ -22,3 +42,35 @@ describe('sum', function() {
     });
 });
 ````
+
+> jest.autoMockOff() ?   
+ jest.unmock()? 
+
+### React 컴포넌트의 테스트 예제
+
+> // React 컴포넌트를 테스트하니 [TestUtils](http://facebook.github.io/react/docs/test-utils.html)를 추가로 설치한다.   
+`npm install --save-dev react-addons-test-utils` 
+
+* 소스는 [여기](https://github.com/studye/react/tree/master/day07-02)
+* [renderIntoDocument](http://facebook.github.io/react/docs/test-utils.html#renderintodocument)
+  * detached DOM node에 컴포넌트를 render
+  * `let component = TestUtils.renderIntoDocument(<MyComponent/>);`
+
+> 이건 뭐지 
+  "unmockedModulePathPatterns": [  
+      "<rootDir>/node_modules/react",  
+      "<rootDir>/node_modules/react-dom",  
+      "<rootDir>/node_modules/react-addons-test-utils",  
+      "<rootDir>/node_modules/fbjs"  
+    ]
+
+* scryRenderedDOMComponentsWithClass
+* findRenderedDOMComponentWithClass
+* scryRenderedCOMComponentsWithTag
+* findRenderedDOMComponentWithTag
+* scryRenderedComponentsWithTag
+* findRenderedComponentWithTag
+
+## Simulating Events
+
+## Shallow Rendering
