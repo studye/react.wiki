@@ -108,3 +108,13 @@ TestUtils.Simulate.change(
   _store: {} 
 }
 ````
+
+### React Shallow Test Utils
+* 0.13, 0.14에서는 일부 기능이 동작 안함.
+  * 컴포넌트의 mounted instance
+  * TestUtils의 transversing and finding 함수
+* 0.15에서는 지원할 예정인데 아직 안하고 있으니 `react-shallow-testutils`를 제공함.
+  * Add-Ons: TestUtils.Simulate() now prints a helpful message if you attempt to use it with shallow rendering.
+  * Shallow renderer now exposes getMountedInstance().
+  * Shallow renderer now returns the rendered output from render().
+* 0.15가 나왔으니 책의 예제는 무시하고 0.15를 이용하여 예제를 대체(해 볼 예정)
