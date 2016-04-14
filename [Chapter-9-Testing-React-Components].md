@@ -81,5 +81,11 @@ describe('sum', function() {
   * 결과가 여러개면 exception 던짐
 
 ## Simulating Events
-
+* 사용자 이벤트를 trigger 시킴.
+* exam02
+````
+TestUtils.Simulate.change(
+    TestUtils.findRenderedDOMComponentWithTag( checkbox, 'input' )
+);
+````
 ## Shallow Rendering
