@@ -89,3 +89,22 @@ TestUtils.Simulate.change(
 );
 ````
 ## Shallow Rendering
+* 0.13 의 새로운 기능
+* DOM node를 만들지 않고 컴포넌트의 virtual tree를 생성( object type의 )
+* 장점
+  * 객체 타입의 구조만 만드니 빠름
+  * 하위 컴포넌트는 초기화 하지도 생성하지도 않음.
+* 테스트 코드는 새로 짜야 함.
+````
+// exam03
+// shallow.getRenderOutput()의 결과 
+{ 
+  '$$typeof': Symbol(react.element),
+  type: 'label',
+  key: null,
+  ref: null,
+  props: { children: [ [Object], 'Off' ] },
+  _owner: null,
+  _store: {} 
+}
+````
