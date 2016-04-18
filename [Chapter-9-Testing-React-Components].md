@@ -1,16 +1,27 @@
-# [Chapter 9]에서는 Jest와 TestUtils 두 가지를 소개함.
+### Jest와 TestUtils
 * [Jest](https://facebook.github.io/jest/)
+  * Jasmine 기반.
   * React에 적합한 testing framework
-  * 가짜 DOM 에서 테스트가 돌아감.
+  * 가짜 DOM을 만들어 테스트를 돌림( jsdom )
   * JSX를 잘 지원함(?)
-* TestUtils
-  * React 컴포넌트를 테스트하기 쉽도록 다양한 메서드를 지원
+* [TestUtils](http://facebook.github.io/react/docs/test-utils.html)
+  * javascript testing framework에서 React 컴포넌트를 손쉽게 테스트 할 수 있도록 지원하는 Util
   
-
-## Jest 로 테스트를 실행하려면...
+----------------
+### Jest 로 테스트를 실행하려면...
 * `package.json` 의 설정
+````
+  ...
+  // jest의 configuration
+  "jest": {
+    "scriptPreprocessor": "<rootDir>/node_modules/babel-jest"
+  },
+  ...
+````
 * `__tests__` 폴더 
-  * 테스트 파일들이 여기에 들어감.
+  * 테스트 파일들이 위치 할 기본 폴더
+
+----------------
 
 ### 첫번째 예제 실행 방법 ( jest를 이렇게 쓴다 정도의 예제 )
 * 책의 소스는 실행되지 않는다.
