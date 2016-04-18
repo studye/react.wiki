@@ -28,7 +28,7 @@
 
 > // 기본 설치  
 `npm install --save-dev babel-jest jest-cli`  
-// 추가 설치  
+// 추가 설치 - babel-preset-es2015은 당장 필요한건 아님.
 `npm install --save-dev babel-core babel-preset-es2015`  
 
 // package.json의 [scriptPrepocessor](http://facebook.github.io/jest/docs/api.html#config-scriptpreprocessor-string)
