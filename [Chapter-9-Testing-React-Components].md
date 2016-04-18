@@ -119,7 +119,7 @@ TestUtils.Simulate.change(
 ````
 ---------------
 
-## Shallow Rendering
+### Shallow Rendering
 * 0.13 의 새로운 기능
 * DOM node를 만들지 않고 컴포넌트의 virtual tree를 생성( object type의 )
 * 장점
