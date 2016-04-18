@@ -90,7 +90,7 @@ var ReactTestUtils = {
 ]
 ````
 
-* 그 밖에 TestUtils에서 DOM 탐색관련 메서드 몇 개 ( Exam02 )
+* 그 밖에 TestUtils에서 DOM 탐색 관련 메서드 몇 개 ( Exam02 )
   * [scryRenderedDOMComponentsWithClass](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithclass)
     * className을 가진 모든 component를 반환 
   * [findRenderedDOMComponentWithClass](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithclass)
@@ -110,12 +110,15 @@ var ReactTestUtils = {
 ----------------
 ### Simulating Events
 * 사용자 이벤트를 trigger 시킴.
-* exam02
+* Exam02
+
 ````
 TestUtils.Simulate.change(
     TestUtils.findRenderedDOMComponentWithTag( checkbox, 'input' )
 );
 ````
+---------------
+
 ## Shallow Rendering
 * 0.13 의 새로운 기능
 * DOM node를 만들지 않고 컴포넌트의 virtual tree를 생성( object type의 )
