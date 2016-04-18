@@ -28,7 +28,7 @@
 
 > // 기본 설치  
 `npm install --save-dev babel-jest jest-cli`  
-// 추가 설치 - babel-preset-es2015은 당장 필요한건 아님.
+// 추가 설치 - babel-preset-es2015은 당장 필요한건 아님.  
 `npm install --save-dev babel-core babel-preset-es2015`  
 
 // package.json의 [scriptPrepocessor](http://facebook.github.io/jest/docs/api.html#config-scriptpreprocessor-string)
@@ -42,7 +42,8 @@
 ````
 `sum-test.js`
 ````javascript
-//jest.autoMockOff();  주석처리
+//jest.autoMockOff();  어째서인지 동작하지 않음 - 이유를 찾기는 귀찮으니... 
+// apidoc에는 jest.diableAutomock()를 사용하라지만 현재 버전에는 포함되어 있지 않음.
 jest.unmock('../sum'); // 대신 unmock 코드 추가
 import sum from '../sum'; // import 구문 추가
 
@@ -54,44 +55,60 @@ describe('sum', function() {
 });
 ````
 
-> jest.autoMockOff() ?   
- jest.unmock()? 
+> jest.autoMockOff() , jest.unmock()  
+  jest 가 자랑하는 [AutoMock](http://facebook.github.io/jest/docs/automatic-mocking.html)
+
+----------------
 
 ### React 컴포넌트의 테스트 예제
 
-> // React 컴포넌트를 테스트하니 [TestUtils](http://facebook.github.io/react/docs/test-utils.html)를 추가로 설치한다.   
+> React 컴포넌트 테스트를 위해 [TestUtils](http://facebook.github.io/react/docs/test-utils.html)를 추가로 설치     
 `npm install --save-dev react-addons-test-utils` 
 
-* 소스는 [여기](https://github.com/studye/react/tree/master/day07-02)
-* [renderIntoDocument](http://facebook.github.io/react/docs/test-utils.html#renderintodocument)
-  * detached DOM node에 컴포넌트를 render
-  * `let component = TestUtils.renderIntoDocument(<MyComponent/>);`
+* 주요 내용 
+  * 소스는 [Exam02](https://github.com/studye/react/tree/master/day07-01/exam02)
+  * [renderIntoDocument](http://facebook.github.io/react/docs/test-utils.html#renderintodocument)
+    * detached DOM node에 컴포넌트를 render
+    * `let component = TestUtils.renderIntoDocument(<MyComponent/>);`
+````
+//TestUtils.renderIntoDocument 코드 까보면...
+var ReactTestUtils = {
+  renderIntoDocument: function (instance) {
+    var div = document.createElement('div');
+    return ReactDOM.render(instance, div);
+  },
+````
 
-> 이건 뭐지 
-  "unmockedModulePathPatterns": [  
-      "<rootDir>/node_modules/react",  
-      "<rootDir>/node_modules/react-dom",  
-      "<rootDir>/node_modules/react-addons-test-utils",  
-      "<rootDir>/node_modules/fbjs"  
-    ]
+* 그리고 `package.json`에 설정
+````
+// automock이 동작하지 않을 module을 미리 지정 
+"unmockedModulePathPatterns": [  
+    "<rootDir>/node_modules/react",  
+    "<rootDir>/node_modules/react-dom",  
+    "<rootDir>/node_modules/react-addons-test-utils",  
+    "<rootDir>/node_modules/fbjs"  
+]
+````
 
-* [scryRenderedDOMComponentsWithClass](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithclass)
-  * className을 가진 모든 component를 반환 
-* [findRenderedDOMComponentWithClass](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithclass)
-  * 하나만 반환
-  * 결과가 여러개면 exception 던짐
-* [scryRenderedDOMComponentsWithTag](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithtag)
-  * tagName을 가진 모든 component를 반환 
-* [findRenderedDOMComponentWithTag](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithtag)
-  * 하나만 반환
-  * 결과가 여러개면 exception 던짐
-* [scryRenderedComponentsWithType](https://facebook.github.io/react/docs/test-utils.html#scryrenderedcomponentswithtype)
-  * componentClass와 같은 모든 component를 반환   
-* [findRenderedComponentWithType](https://facebook.github.io/react/docs/test-utils.html#findrenderedcomponentwithtype)
-  * 하나만 반환
-  * 결과가 여러개면 exception 던짐
+* 그 밖에 TestUtils에서 DOM 탐색관련 메서드 몇 개 ( Exam02 )
+  * [scryRenderedDOMComponentsWithClass](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithclass)
+    * className을 가진 모든 component를 반환 
+  * [findRenderedDOMComponentWithClass](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithclass)
+    * 하나만 반환
+    * 결과가 여러개면 exception 던짐
+  * [scryRenderedDOMComponentsWithTag](https://facebook.github.io/react/docs/test-utils.html#scryrendereddomcomponentswithtag)
+    * tagName을 가진 모든 component를 반환 
+  * [findRenderedDOMComponentWithTag](https://facebook.github.io/react/docs/test-utils.html#findrendereddomcomponentwithtag)
+    * 하나만 반환
+    * 결과가 여러개면 exception 던짐
+  * [scryRenderedComponentsWithType](https://facebook.github.io/react/docs/test-utils.html#scryrenderedcomponentswithtype)
+    * componentClass와 같은 모든 component를 반환   
+  * [findRenderedComponentWithType](https://facebook.github.io/react/docs/test-utils.html#findrenderedcomponentwithtype)
+    * 하나만 반환
+    * 결과가 여러개면 exception 던짐
 
-## Simulating Events
+----------------
+### Simulating Events
 * 사용자 이벤트를 trigger 시킴.
 * exam02
 ````
