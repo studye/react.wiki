@@ -103,7 +103,7 @@ export default DoAction;
 * 여러 Store 사이의 순서를 제어.
 * 비동기의 여러 Store 동작이 필요할때 처리순서에 대한 제어를 수행.
 * Action 별 Callback 에대한 등록.
-** Store당 하나의 ID에 맵핑되는 Callback을 등록. 해당 Callback실행을 통해 Data 전달.
+ * Store당 하나의 ID에 맵핑되는 Callback을 등록. 해당 Callback실행을 통해 Data 전달.
 
 ```javascript
 import {Dispatcher} from 'flux';
@@ -201,10 +201,10 @@ render(<App />, document.getElementById('root'));
 * 특별한 종류의 Store
 * reduce 라는 함수를 통해 현재의 State 를 재구성
 * 몇가지 state에 대한 제약 사항이 따름
-*Single primitive values
-** Array primitive (ex [1,2,3,4])
-** Object primitive (ex { name : "sshyun", age : "38"})
-** React immutable helper들을 사용하여 만든 중첩 Object.
+* Single primitive values
+ * Array primitive (ex [1,2,3,4])
+ * Object primitive (ex { name : "sshyun", age : "38"})
+ * React immutable helper들을 사용하여 만든 중첩 Object.
 
 ## Map Store
 - ReduceStore 의 변종.
@@ -213,8 +213,8 @@ render(<App />, document.getElementById('root'));
 ## Container
 * Store 의 변경에 따라 App 의 state 를 자동으로 업데이트 해주는 Continer
 * APP pure 한 Container 역할
-** create {pure : true} 옵션.
-** UI Rendering은 하지 않음.
+ * create {pure : true} 옵션.
+ * UI Rendering은 하지 않음.
 * 어떤 Props 에도 접근이 불가.
 * Store의 Event Listening 자동 처리.
 * WillMount / Unmount시의 동작 내장.
