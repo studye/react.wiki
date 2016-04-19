@@ -121,11 +121,12 @@ TestUtils.Simulate.change(
 
 ### Shallow Rendering
 * 0.13 의 새로운 기능
-* DOM node를 만들지 않고 컴포넌트의 virtual tree를 생성( object type의 )
+* DOM node를 만들지 않고 컴포넌트의 virtual tree를 생성( 컴포넌트의 data structure라고 해야 하나... )
 * 장점
-  * 객체 타입의 구조만 만드니 빠름
-  * 하위 컴포넌트는 초기화 하지도 생성하지도 않음.
-* 테스트 코드는 새로 짜야 함.
+  * 데이타만 있고 DOM은 없으니 빠름
+  * 하위 컴포넌트는 초기화하지 않으므로 진정한 격리가 이루어짐
+* 테스트 코드는 새로 짜야 함 ( Exam03 처럼 )
+
 ````
 // exam03
 // shallow.getRenderOutput()의 결과 
@@ -139,6 +140,8 @@ TestUtils.Simulate.change(
   _store: {} 
 }
 ````
+
+------------
 
 ### React Shallow Test Utils
 * 0.13, 0.14에서는 일부 기능이 동작 안함.
