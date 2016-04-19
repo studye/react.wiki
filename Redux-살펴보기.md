@@ -2,6 +2,7 @@
 * 상태예측 컨데이너
 * Flux의 구조를 변경해서 구현.
 * Dan Abramov(Facebook) 개발
+* http://dobbit.github.io/redux/index.html
 
 # 목적
 * javascript App 구현시 복잡한 UI에 따라 많은 상태들을 유지해야하는 이슈가 생김
