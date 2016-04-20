@@ -156,5 +156,10 @@ store.dispatch({ type: 'DECREMENT' });
 * Store 에서 중간 변경의 과정이 없음.
 * store의 dispatcher 과정에서 다른 동작을 할수 있는 Middlewear 방식을 제공.
 
+# 생각 해볼 문제들
+* 하나의 Store를 사용하여 복잡한 비즈니스 로직처리가 가능 할까?
+* 전역 상태의 State와 React 지역 상태의 State의 모호함.
+ * 모든 상태를 하나의 전역으로 구성하는것이 효율적일까?
+
 
 
