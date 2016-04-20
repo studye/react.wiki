@@ -1,6 +1,6 @@
 # Redux 
 * 상태예측 컨데이너
-* Flux의 구조를 변경해서 구현.
+* Flux의 개념을 일부 구현
 * Dan Abramov(Facebook) 개발
 * http://dobbit.github.io/redux/index.html
 
