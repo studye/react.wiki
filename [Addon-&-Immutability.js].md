@@ -1,6 +1,4 @@
-### Reference ###
-* https://auth0.com/blog/2016/03/23/intro-to-immutable-js/
-* http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
+
 
 
 ###  Immutability.js ###
@@ -50,3 +48,17 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+### Reference ###
+* https://auth0.com/blog/2016/03/23/intro-to-immutable-js/
+* http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
