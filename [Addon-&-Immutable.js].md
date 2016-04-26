@@ -15,7 +15,7 @@
     * note that we are already using something similar such as Array.map
     * 여기서 궁금증
         * clone 하는 작업이 원본을 수정하는 것보다 시간이 많이 걸리지 않나? => 물론 오래 걸린다. 
-        * but, O(1)에 해당하는 시간이고 그것이 절대 너의 application에 이 연산이 병목이 되지 않는다.
+        * but, O(n)에 해당하는 시간이고 그것이 절대 너의 application에 이 연산이 병목이 되지 않는다.
         * 그리고 바뀌지 않는 구조는 최대한 재활용 한다. - structual sharing
   ![](https://cdn.auth0.com/blog/immutablejs/tree.svg)
     * benefits 
@@ -66,7 +66,7 @@ list2 === list1 // false
 
 
 ### Immutable Data and React ###
-* Flux stores contain mutable data
+* Flux stores contains mutable data
 ```
 var todos = {};
 var ToDoStore = createSotre({
@@ -86,7 +86,7 @@ Dispatehr.register(action => {
 
 var TodoApp = React.createClass({ ... });
 ```
-
+* user immutable and enhance performance
 ```
 import { Map, OrderedMap } from "immutable";
 var todos = OrderedMap();
@@ -108,7 +108,34 @@ Dispatehr.register(action => {
 
 var TodoApp = React.createClass({ ... });
 ```
+* Bonus: history 구현에 유리함
+```
+import { Map, OrderedMap } from "immutable";
+var todos = OrderedMap();
+var history = [];
 
+var ToDoStore = createSotre({
+    getAll() { return todos; }
+});
+Dispatehr.register(action => {
+    if (action.actionType === "create") {
+        var id = createGUID();
+        history.push(todos);
+        todos = todos.set(id, Map({
+            id: id,
+            complete: false,
+            text: action.text.trim()
+        }));
+        TodoStore.emitChange();
+    } else if (action.actionType === "undo") {
+        if(history.length > 0) {
+           todos = history.pop();
+        }
+    }
+});
+
+var TodoApp = React.createClass({ ... });
+```
 
 ### Reference ###
 * https://facebook.github.io/immutable-js/
