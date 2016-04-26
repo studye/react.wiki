@@ -19,14 +19,14 @@
 * [Charter 06 Architecting React Applications with Flux](https://github.com/studye/react/wiki/Charter-06-Architecting-React-Applications-with-Flux) 현성식
 
 #### day05 
-* [[Chapter 7 Performance Tuning]](https://github.com/studye/react/wiki/%5BChapter-7-Performance-Tunning%5D) 손찬욱
-* [[Chapter 8 Isomorphic React Applications]](https://github.com/studye/react/wiki/%5BChapter-8-Isomorphic-React-Applications%5D)  김병관
+* [Chapter 7 Performance Tuning](https://github.com/studye/react/wiki/%5BChapter-7-Performance-Tunning%5D) 손찬욱
+* [Chapter 8 Isomorphic React Applications](https://github.com/studye/react/wiki/%5BChapter-8-Isomorphic-React-Applications%5D)  김병관
 
 #### day06
 * [About Redux]
- * [Redux로의 카툰 안내서](http://bestalign.github.io/2015/10/26/cartoon-intro-to-redux/)
+* [Redux로의 카툰 안내서](http://bestalign.github.io/2015/10/26/cartoon-intro-to-redux/)
 
 #### day07 
-* [[Chapter 9 Testing React Components]](https://github.com/studye/react/wiki/%5BChapter-9-Testing-React-Components%5D) 송효종
-* [[Addon & Immutability.js]](https://github.com/studye/react/wiki/%5BAddon-&-Immutability.js%5D) 이현철
+* [Chapter 9 Testing React Components](https://github.com/studye/react/wiki/%5BChapter-9-Testing-React-Components%5D) 송효종
+* [Addon & Immutability.js](https://github.com/studye/react/wiki/%5BAddon-&-Immutability.js%5D) 이현철
  
