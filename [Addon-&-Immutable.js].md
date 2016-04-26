@@ -1,4 +1,4 @@
-### What is mutation? ###
+### What is mutation? 
 * Mutations are in-place changes to data or the data structures that contain it.
 * Visible mutations 
     * either modify the data or the data structure that contains it in a way that can be noted by outside observers through the API
@@ -7,7 +7,7 @@
     * caching data structures are a good example of this
     * invisible mutations can be considered side-effects
 
-###  Immutability? ### 
+###  Immutability?
 * 데이터 생성 후 mutation은 허용하지 않는다.
 * 데이터 변경이 필요한 경우, 새로운 복사본을 만든다.
 * 우리는 이미 immutable 구현을 사용하고 있다. (예, Array.map, String)
@@ -24,7 +24,7 @@
     * Copying becomes a constant-time operation: copying is simply a matter of creating a new reference to the existing instance of a data structure.
     * Deep value comparisons can become reference comparisons (= interning)
 
-###  Persistence ### 
+###  Persistence 
 * possibility of keeping older versions of a data structure after a new version is constructed.
 * add, push, map ...
 * full copy of the whole data structure is therefore suboptimal
@@ -41,7 +41,7 @@ var list2 = list1.push(3, 4, 5);
 list1 // List[1, 2]
 list2 === list1 // false
 ```
-### immutable.js ###
+### immutable.js 
 * Immutable data cannot be changed once created, leading to much simpler application development, 
 * no defensive copying, and enabling advanced memoization and change detection techniques with simple logic
 * provides many Persistent Immutable data structures including;
@@ -82,7 +82,7 @@ deep.toJS() // { a: 1, b: 2, c: [ 3, 4, 5 ] }
 JSON.stringify(deep) // '{"a":1,"b":2,"c":[3,4,5]}'
 ```
 
-### Immutable Data and React ###
+### Immutable Data and React
 * Flux stores contains mutable data
 ```
 var todos = {};
