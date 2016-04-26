@@ -54,6 +54,34 @@ list2 === list1 // false
     * OrderedSet : https://facebook.github.io/immutable-js/docs/#/OrderedSet
     * Record : https://facebook.github.io/immutable-js/docs/#/Record
 * These data structures are highly efficient on modern JavaScript VM 
+![](https://cloud.githubusercontent.com/assets/877691/14807752/197daad4-0bba-11e6-88ce-9562b2a81ab7.PNG)
+* Getting Started
+```
+npm install immutable
+```
+```
+var Immutable = require('immutable');
+var map1 = Immutable.Map({a:1, b:2, c:3});
+var map2 = map1.set('b', 50);
+map1.get('b'); // 2
+map2.get('b'); // 50
+```
+* it's important to use the `Immutable.is()` function or `.equals()` method to determine value equality instead of the `===` operator which determines object reference identity.
+```
+var map1 = Immutable.Map({a:1, b:2, c:3});
+var map2 = map1.set('b', 2);
+assert(map1.equals(map2) === true);
+var map3 = map1.set('b', 50);
+assert(map1.equals(map3) === false);
+```
+* Converts back to raw JavaScript objects.
+```
+var deep = Immutable.Map({ a: 1, b: 2, c: Immutable.List.of(3, 4, 5) });
+deep.toObject() // { a: 1, b: 2, c: List [ 3, 4, 5 ] }
+deep.toArray() // [ 1, 2, List [ 3, 4, 5 ] ]
+deep.toJS() // { a: 1, b: 2, c: [ 3, 4, 5 ] }
+JSON.stringify(deep) // '{"a":1,"b":2,"c":[3,4,5]}'
+```
 
 ### Immutable Data and React ###
 * Flux stores contains mutable data
