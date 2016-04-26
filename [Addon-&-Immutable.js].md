@@ -10,10 +10,14 @@
         * invisible mutations can be considered side-effects
 
 * What is immutability?
+    * after data being instanced: no mutations are allowed
     * makes a copy of such data and data structures whenever a change is required
     * note that we are already using something similar such as Array.map
+    * 여기서 궁금증
+        * clone 하는 작업이 원본을 수정하는 것보다 시간이 많이 걸리지 않나? => 물론 오래 걸린다. 
+        * but, O(1)에 해당하는 시간이고 그것이 절대 너의 application에 이 연산이 병목이 되지 않는다.
+        * 그리고 바뀌지 않는 구조는 최대한 재활용 한다. - structual sharing
   ![](https://cdn.auth0.com/blog/immutablejs/tree.svg)
-    * after data being instanced: no mutations are allowed
     * benefits 
         * Locking for multithreading is no longer a problem: as data cannot change, no locks are needed to synchronize multiple threads.
         * Persistence (another key concept explored below) becomes easier.
@@ -28,13 +32,21 @@
 * Persistence
    * possibility of keeping older versions of a data structure after a new version is constructed.
    * add, push, map ...
-   * Performing a full copy of the whole data structure is therefore suboptimal
+   * Perform
+ing a full copy of the whole data structure is therefore suboptimal
    * perform copies of only the data (and the parts of the data structure) that need to change.
    * Partially persistent
         * data structures are those which support modifications on its newest version and read-only operations on all previous versions of the data
    * Fully persistent  
         * data structures allow reading and writing on all versions of the data. Note that in all cases, writing or modifying data implies creating a new version of the data structure.
-
+```
+var list1 = Immutable.List.of(1, 2);
+// We need to capture the result through the return value:
+// list1 is not modified!
+var list2 = list1.push(3, 4, 5);
+list1 // List[1, 2]
+list2 === list1 // false
+```
 ### immutable.js ###
 * Immutable data cannot be changed once created, leading to much simpler application development, 
 * no defensive copying, and enabling advanced memoization and change detection techniques with simple logic
