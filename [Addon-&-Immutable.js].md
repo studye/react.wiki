@@ -1,6 +1,5 @@
-
 ### Mutation? Immutability? ###
-* What is a mutation?
+* What is mutation?
     * Mutations are in-place changes to data or the data structures that contain it.
     * Visible mutations 
         * either modify the data or the data structure that contains it in a way that can be noted by outside observers through the API
@@ -9,31 +8,27 @@
         * caching data structures are a good example of this
         * invisible mutations can be considered side-effects
 
-* What is immutability?
-    * after data being instanced: no mutations are allowed
-    * makes a copy of such data and data structures whenever a change is required
-    * note that we are already using something similar such as Array.map
-    * 여기서 궁금증
-        * clone 하는 작업이 원본을 수정하는 것보다 시간이 많이 걸리지 않나? => 물론 오래 걸린다. 
-        * but, O(n)에 해당하는 시간이고 그것이 절대 너의 application에 이 연산이 병목이 되지 않는다.
-        * 그리고 바뀌지 않는 구조는 최대한 재활용 한다. - structual sharing
+* Immutability?
+    * 데이터 생성 후 mutation은 허용하지 않는다.
+    * 데이터 변경이 필요한 경우, 새로운 복사본을 만든다.
+    * 우리는 이미 immutable 구현을 사용하고 있다. (예, Array.map, String)
+       ![](https://cdn.auth0.com/blog/immutablejs/interning.png)
+    * 여기서 궁금증?
+        * 복사본을 만드는 게 원본을 수정하는 것보다 시간이 많이 걸리지 않나? => 당연히(!) 오래 걸린다. 
+  ![](https://cloud.githubusercontent.com/assets/877691/14807749/11136f82-0bba-11e6-9ee6-857d5c76a4fd.PNG)
+        * 하지만(!) O(n)에 해당하는 시간이고 그것이 절대 당신의 어플리케이션에 병목이 될 수 없다.
+        * 바뀌지 않는 구조는 최대한 재활용 한다. (= structual sharing)
   ![](https://cdn.auth0.com/blog/immutablejs/tree.svg)
-    * benefits 
+    * 장점!
         * Locking for multithreading is no longer a problem: as data cannot change, no locks are needed to synchronize multiple threads.
         * Persistence (another key concept explored below) becomes easier.
         * Copying becomes a constant-time operation: copying is simply a matter of creating a new reference to the existing instance of a data structure.
-        * deep value comparisons can become reference comparisons = interning 
-    *  YOU ARE ALREADY USING AN IMMUTABLE DATA STRUCTURE: STRINGS
-        * Strings in JavaScript are immutable. All methods in the String prototype perform either read operations or return new strings.
-      ![](https://cdn.auth0.com/blog/immutablejs/interning.png)
-    * IMMUTABILITY AND OBJECT.FREEZE()
-        * force certain constraints on objects and data. `Object.freeze()` marks all properties as immutable
+        * Deep value comparisons can become reference comparisons (= interning)
 
 * Persistence
    * possibility of keeping older versions of a data structure after a new version is constructed.
    * add, push, map ...
-   * Perform
-ing a full copy of the whole data structure is therefore suboptimal
+   * full copy of the whole data structure is therefore suboptimal
    * perform copies of only the data (and the parts of the data structure) that need to change.
    * Partially persistent
         * data structures are those which support modifications on its newest version and read-only operations on all previous versions of the data
@@ -50,7 +45,7 @@ list2 === list1 // false
 ### immutable.js ###
 * Immutable data cannot be changed once created, leading to much simpler application development, 
 * no defensive copying, and enabling advanced memoization and change detection techniques with simple logic
-* provides many Persistent Immutable data structures including: 
+* provides many Persistent Immutable data structures including;
     * List : https://facebook.github.io/immutable-js/docs/#/List
     * Stack : https://facebook.github.io/immutable-js/docs/#/Stack
     * Map : https://facebook.github.io/immutable-js/docs/#/Map
@@ -58,12 +53,7 @@ list2 === list1 // false
     * Set : https://facebook.github.io/immutable-js/docs/#/Set
     * OrderedSet : https://facebook.github.io/immutable-js/docs/#/OrderedSet
     * Record : https://facebook.github.io/immutable-js/docs/#/Record
-* These data structures are highly efficient on modern JavaScript VM
-* Implementation : trie (https://www.youtube.com/watch?v=I7IdS-PbEgI&feature=youtu.be)
-  이미지
-* Lock free, Concurrency, removes complexity (object observe, dirty bit check)
-
-
+* These data structures are highly efficient on modern JavaScript VM 
 
 ### Immutable Data and React ###
 * Flux stores contains mutable data
