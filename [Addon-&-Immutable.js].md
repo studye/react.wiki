@@ -59,16 +59,55 @@ list2 === list1 // false
     * OrderedSet : https://facebook.github.io/immutable-js/docs/#/OrderedSet
     * Record : https://facebook.github.io/immutable-js/docs/#/Record
 * These data structures are highly efficient on modern JavaScript VM
-* 
-
-
-
+* Implementation : trie (https://www.youtube.com/watch?v=I7IdS-PbEgI&feature=youtu.be)
+  이미지
+* Lock free, Concurrency, removes complexity (object observe, dirty bit check)
 
 
 
 ### Immutable Data and React ###
+* Flux stores contain mutable data
+```
+var todos = {};
+var ToDoStore = createSotre({
+    getAll() { return todos; }
+});
+Dispatehr.register(action => {
+    if (action.actionType === "create") {
+        var id = createGUID();
+        todos[id] = {
+            id: id,
+            complete: false,
+            text: action.text.trim()
+        };
+        TodoStore.emitChange();
+    }
+})
 
+var TodoApp = React.createClass({ ... });
+```
 
+```
+import { Map, OrderedMap } from "immutable";
+var todos = OrderedMap();
+
+var ToDoStore = createSotre({
+    getAll() { return todos; }
+});
+Dispatehr.register(action => {
+    if (action.actionType === "create") {
+        var id = createGUID();
+        todos = todos.set(id, Map({
+            id: id,
+            complete: false,
+            text: action.text.trim()
+        }));
+        TodoStore.emitChange();
+    }
+})
+
+var TodoApp = React.createClass({ ... });
+```
 
 
 ### Reference ###
