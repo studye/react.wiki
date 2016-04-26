@@ -1,7 +1,7 @@
 
 
 
-###  Immutability.js ###
+###  Immutabile.js ###
 * What is a mutation? 
     * Mutations are in-place changes to data or the data structures that contain it.
     * Visible mutations 
@@ -60,5 +60,6 @@
 
 
 ### Reference ###
+* https://facebook.github.io/immutable-js/
 * https://auth0.com/blog/2016/03/23/intro-to-immutable-js/
 * http://jlongster.com/Using-Immutable-Data-Structures-in-JavaScript
