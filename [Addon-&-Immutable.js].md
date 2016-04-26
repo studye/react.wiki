@@ -103,7 +103,7 @@ Dispatehr.register(action => {
 
 var TodoApp = React.createClass({ ... });
 ```
-* user immutable and enhance performance
+* use immutable and enhance performance
 ```
 import { Map, OrderedMap } from "immutable";
 var todos = OrderedMap();
