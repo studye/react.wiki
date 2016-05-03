@@ -1,38 +1,33 @@
-### What is mutation? 
+### Mutation? 
+* data의 값이나 data가 포함하고 있는 값이 변경되는 것
 * Mutations are in-place changes to data or the data structures that contain it.
-* Visible mutations 
-    * either modify the data or the data structure that contains it in a way that can be noted by outside observers through the API
-* Invisible mutations 
-    * changes that cannot be noted through the API 
-    * caching data structures are a good example of this
-    * invisible mutations can be considered side-effects
 
-###  Immutability?
+### Immutability?
 * 데이터 생성 후 mutation은 허용하지 않는다.
 * 데이터 변경이 필요한 경우, 새로운 복사본을 만든다.
-* 우리는 이미 immutable 구현을 사용하고 있다. (예, Array.map, String)
-![](https://cdn.auth0.com/blog/immutablejs/interning.png)
 * 여기서 궁금증?
     * 복사본을 만드는 게 원본을 수정하는 것보다 시간이 많이 걸리지 않나? => 당연히(!) 오래 걸린다. 
     ![](https://cloud.githubusercontent.com/assets/877691/14807749/11136f82-0bba-11e6-9ee6-857d5c76a4fd.PNG)
     * 하지만(!) O(n)에 해당하는 시간이고 그것이 절대 당신의 어플리케이션에 병목이 될 수 없다.
-    * 바뀌지 않는 구조는 최대한 재활용 한다. (= structual sharing)
-    ![](https://cdn.auth0.com/blog/immutablejs/tree.svg)
-* 장점!
-    * Locking for multithreading is no longer a problem: as data cannot change, no locks are needed to synchronize multiple threads.
-    * Persistence (another key concept explored below) becomes easier.
-    * Copying becomes a constant-time operation: copying is simply a matter of creating a new reference to the existing instance of a data structure.
-    * Deep value comparisons can become reference comparisons (= interning)
+* 그렇다면 장점은?
+    * 멀티스레드 연산에 유리 
+    ( = Locking for multithreading is no longer a problem: as data cannot change, no locks are needed to synchronize multiple threads.)
+    * 데이터 복사에 유리 
+    ( = Copying becomes a constant-time operation: simply a matter of creating a new reference to the existing instance)
+    * 데이터 비교에 유리 
+    ( = Deep value comparisons can become reference comparisons: interning)
+    * ![](https://cdn.auth0.com/blog/immutablejs/interning.png)
+    * Persistence 구현에 유리 
+    ( = 아래서 부연 설명)
+* 우리는 이미 알게 모르게 immutable 구현을 사용하고 있다. 
+  (예, Array.map, Array.slice, String.substr)
 
 ###  Persistence 
-* possibility of keeping older versions of a data structure after a new version is constructed.
+* 새로운 데이터를 생성할 때, 기존 버전의 데이터를 유지 (keeping older versions of a data structure after a new version is constructed.)
 * add, push, map ...
-* full copy of the whole data structure is therefore suboptimal
-* perform copies of only the data (and the parts of the data structure) that need to change.
-* Partially persistent
-    * data structures are those which support modifications on its newest version and read-only operations on all previous ersions of the data
-* Fully persistent  
-    * data structures allow reading and writing on all versions of the data. Note that in all cases, writing or modifying data implies creating a new version of the data structure.
+* 바뀌지 않는 구조는 최대한 재활용 (= perform copies of only the data that need to change: structual sharing)
+* ![](https://cdn.auth0.com/blog/immutablejs/tree.svg)
+
 ```
 var list1 = Immutable.List.of(1, 2);
 // We need to capture the result through the return value:
@@ -41,7 +36,9 @@ var list2 = list1.push(3, 4, 5);
 list1 // List[1, 2]
 list2 === list1 // false
 ```
+
 ### immutable.js 
+* made by facebook
 * Immutable data cannot be changed once created, leading to much simpler application development, 
 * no defensive copying, and enabling advanced memoization and change detection techniques with simple logic
 * provides many Persistent Immutable data structures including;
