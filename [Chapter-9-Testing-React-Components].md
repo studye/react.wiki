@@ -113,6 +113,11 @@ var ReactTestUtils = {
 * Exam02
 
 ````
+Simulate.{eventName}(
+  DOMElement element,
+  [object eventData]
+)
+//---------------------
 TestUtils.Simulate.change(
     TestUtils.findRenderedDOMComponentWithTag( checkbox, 'input' )
 );
